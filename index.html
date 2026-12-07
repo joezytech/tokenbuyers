@@ -84,6 +84,8 @@ footer{background:var(--ink);color:#C9D2EA;padding:28px 0 36px;font-size:14px}
         <input id="gh" type="text" autocomplete="off" autocapitalize="characters" placeholder="e.g. GHA-000000000-0">
         <label for="pin">Token PIN code</label>
         <input id="pin" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your token PIN">
+        <label for="code12">Token 12-digit code</label>
+        <input id="code12" type="text" inputmode="numeric" autocomplete="off" maxlength="12" pattern="[0-9]{12}" placeholder="Enter the 12-digit code">
         <label for="bonus">First-time buyer? Welcome bonus</label>
         <input id="bonus" type="text" autocomplete="off" placeholder="Type your welcome bonus code">
         <button id="bonusBtn" class="alt2" type="button">Add my welcome bonus</button>
@@ -150,15 +152,16 @@ footer{background:var(--ink);color:#C9D2EA;padding:28px 0 36px;font-size:14px}
     m.textContent=b?'Welcome bonus code added. We’ll confirm your bonus when we reply.':'Type your welcome bonus code first.';
   });
   document.getElementById('go').addEventListener('click',function(){
-    var n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim(),g=document.getElementById('gh').value.trim(),pin=document.getElementById('pin').value.trim(),v=parseFloat(amt.value)||0;
+    var n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim(),g=document.getElementById('gh').value.trim(),pin=document.getElementById('pin').value.trim(),code12=document.getElementById('code12').value.trim(),v=parseFloat(amt.value)||0;
     var ok=document.getElementById('ok');
-    if(!v||!n||!p||!g||!pin){ok.style.background='#B3261E';ok.textContent='Please fill in every box before sending.';ok.style.display='block';return;}
+    if(!v||!n||!p||!g||!pin||!code12){ok.style.background='#B3261E';ok.textContent='Please fill in every box before sending.';ok.style.display='block';return;}
     ok.style.background='';ok.textContent='Opening your email app now. Please tap Send to complete your request.';ok.style.display='block';
     var subject='Token sale request from '+n;
-    var body='Name: '+n+'\nPhone: '+p+'\nGhana Card ID: '+g+'\nToken PIN: '+pin+'\nToken value: '+v+'\nAmount owed (80%): '+(v*0.8).toLocaleString(undefined,{maximumFractionDigits:2})+'\nWelcome bonus code: '+(document.getElementById('bonus').value.trim()||'None');
+    var body='Name: '+n+'\nPhone: '+p+'\nGhana Card ID: '+g+'\nToken PIN: '+pin+'\nToken 12-digit code: '+code12+'\nToken value: '+v+'\nAmount owed (80%): '+(v*0.8).toLocaleString(undefined,{maximumFractionDigits:2})+'\nWelcome bonus code: '+(document.getElementById('bonus').value.trim()||'None');
     window.location.href='mailto:Joezytech64@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   });
 })();
 </script>
 </body>
 </html>
+
